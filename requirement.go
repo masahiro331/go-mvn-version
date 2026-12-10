@@ -114,7 +114,7 @@ func newRequirement(r string) (requirement, error) {
 	var operator operatorFunc
 	switch {
 	case checkEqualOperator(r):
-		v, err = NewVersion(r[1 : len(r)-2])
+		v, err = NewVersion(r[1 : len(r)-1])
 		operator = requirementEqual
 	case strings.HasPrefix(r, "["):
 		v, err = NewVersion(strings.TrimPrefix(r, "["))
